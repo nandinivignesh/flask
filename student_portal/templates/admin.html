@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Admin Panel</h2>
+
+<table border="1">
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Course</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for s in students %}
+
+<tr>
+
+<td>{{s.name}}</td>
+<td>{{s.email}}</td>
+<td>{{s.phone}}</td>
+<td>{{s.course}}</td>
+<td>{{s.status}}</td>
+
+<td>
+
+{% if s.status == "Pending" %}
+<a href="/approve/{{s.id}}">Approve</a>
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

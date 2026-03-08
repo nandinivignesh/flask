@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Doctor Dashboard</h2>
+
+<table border="1">
+
+<tr>
+<th>Patient</th>
+<th>Email</th>
+<th>Doctor</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for a in appointments %}
+
+<tr>
+
+<td>{{a.patient_name}}</td>
+<td>{{a.email}}</td>
+<td>{{a.doctor}}</td>
+<td>{{a.date}}</td>
+<td>{{a.time}}</td>
+<td>{{a.status}}</td>
+
+<td>
+
+{% if a.status == "Pending" %}
+
+<a href="/confirm/{{a.id}}">Confirm</a>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
